@@ -1,23 +1,21 @@
 class Solution {
 public:
     vector<int> arrayChange(vector<int>& nums, vector<vector<int>>& operations) {
-        map<int,int>mpp;
         int n=nums.size();
-        for(int i=0;i<n;i++){
-            mpp[nums[i]]=i;
+        unordered_map<int,int> mpp;
+        for(int i=0;i<nums.size();i++){
+            mpp[nums[i]] = i;
         }
-        for(int i=0;i<operations.size();i++){
-            int old_val=operations[i][0];
-
-            if(mpp.count(old_val)){
-                 mpp[operations[i][1]]=mpp[operations[i][0]];
-                mpp.erase(operations[i][0]);
+        for(auto it : operations){
+            if(mpp.find(it[0])!=mpp.end()){
+                mpp[it[1]]=mpp[it[0]];
+                mpp.erase(it[0]);
             }
         }
-        vector<int>ans(n);
-       for(auto it : mpp){
-        ans[it.second]=it.first;
-       }
-       return ans;
+        vector<int> num(n);
+        for(auto x : mpp){
+            num[x.second]=x.first;
+        }
+        return num;
     }
 };
